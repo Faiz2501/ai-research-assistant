@@ -6,41 +6,25 @@
 
 # 
 
-# This project is an AI-powered academic research assistant designed to help researchers generate structured research insights and grant proposals from a given topic.
+# This project is an \*\*AI-powered academic research assistant\*\* that helps users analyze a research topic and automatically generate:
 
 # 
 
-# The system uses multiple AI agents coordinated through \*\*CrewAI\*\*, along with a \*\*Retrieval-Augmented Generation (RAG)\*\* pipeline to analyze research topics, summarize literature, identify research gaps, and produce a structured research proposal.
+# \* Research keywords
+
+# \* Literature review summary
+
+# \* Research gaps
+
+# \* Research grant proposal
 
 # 
 
-# The model is run \*\*locally using Ollama\*\*, avoiding external API limitations.
+# The system uses \*\*CrewAI multi-agent architecture\*\* where multiple AI agents collaborate to complete different research tasks.
 
 # 
 
-# \---
-
-# 
-
-# \## Features
-
-# 
-
-# \* Multi-agent AI system using CrewAI
-
-# \* Research topic analysis
-
-# \* Literature review generation
-
-# \* Research gap identification
-
-# \* Automated grant proposal generation
-
-# \* Retrieval-Augmented Generation (RAG)
-
-# \* Streamlit user interface
-
-# \* Local LLM execution via Ollama
+# The application includes a \*\*Streamlit web interface\*\* where users can input a research topic and generate results.
 
 # 
 
@@ -48,75 +32,51 @@
 
 # 
 
-# \## System Architecture
+# \# System Architecture
 
 # 
 
-# User Input
-
-# ↓
-
-# Streamlit Interface
-
-# ↓
-
-# CrewAI Agents
-
-# ↓
-
-# RAG Retrieval (research papers from arXiv)
-
-# ↓
-
-# Local LLM via Ollama
-
-# ↓
-
-# Generated Research Proposal
+# The system uses \*\*multi-agent collaboration\*\*:
 
 # 
 
-# \---
-
-# 
-
-# \## Agents in the System
-
-# 
-
-# 1\. \*\*Research Planner\*\*
+# 1\. \*\*Research Planner Agent\*\*
 
 # 
 
 # &#x20;  \* Analyzes the research topic
 
-# &#x20;  \* Generates keywords and research directions
+# &#x20;  \* Generates research keywords
 
 # 
 
-# 2\. \*\*Literature Review Specialist\*\*
+# 2\. \*\*Literature Review Agent\*\*
 
 # 
 
-# &#x20;  \* Summarizes relevant research papers
+# &#x20;  \* Summarizes academic literature
 
-# &#x20;  \* Identifies key methodologies and findings
-
-# 
-
-# 3\. \*\*Research Gap Analyst\*\*
+# &#x20;  \* Synthesizes research findings
 
 # 
 
-# &#x20;  \* Detects limitations and missing research areas
+# 3\. \*\*Research Gap Analyst Agent\*\*
 
 # 
 
-# 4\. \*\*Grant Proposal Writer\*\*
+# &#x20;  \* Identifies missing areas in current research
 
 # 
 
-# &#x20;  \* Produces a structured academic research proposal
+# 4\. \*\*Grant Proposal Writer Agent\*\*
+
+# 
+
+# &#x20;  \* Generates a structured research proposal
+
+# 
+
+# The system also uses \*\*RAG (Retrieval-Augmented Generation)\*\* with vector embeddings to retrieve relevant research content.
 
 # 
 
@@ -124,23 +84,25 @@
 
 # 
 
-# \## Technologies Used
+# \# Tech Stack
 
 # 
 
 # \* Python
 
-# \* CrewAI
+# \* CrewAI (multi-agent orchestration)
 
-# \* Ollama (Local LLM)
+# \* Ollama (local LLM)
 
-# \* Streamlit
+# \* Llama3 / Phi3 models
 
-# \* Scikit-learn
+# \* FAISS (vector database)
 
-# \* arXiv API
+# \* HuggingFace Embeddings
 
-# \* RAG (Retrieval Augmented Generation)
+# \* Streamlit (UI)
+
+# \* LangChain ecosystem
 
 # 
 
@@ -148,17 +110,29 @@
 
 # 
 
-# \## Installation
+# \# Requirements
 
 # 
 
-# \### 1. Clone the repository
+# \* Python \*\*3.10 or higher\*\*
+
+# \* Ollama installed
+
+# \* Git installed
 
 # 
 
-# ```
+# \---
 
-# git clone https://github.com/yourusername/research-assistant.git
+# 
+
+# \# Step 1: Clone the Repository
+
+# 
+
+# ```bash
+
+# git clone https://github.com/YOUR\_USERNAME/research-assistant.git
 
 # cd research-assistant
 
@@ -166,27 +140,21 @@
 
 # 
 
-# \### 2. Create virtual environment
+# \---
 
 # 
 
-# ```
+# \# Step 2: Create Virtual Environment
+
+# 
+
+# Windows:
+
+# 
+
+# ```bash
 
 # python -m venv venv
-
-# ```
-
-# 
-
-# Activate it:
-
-# 
-
-# Windows
-
-# 
-
-# ```
 
 # venv\\Scripts\\activate
 
@@ -194,11 +162,13 @@
 
 # 
 
-# Linux / Mac
+# Mac/Linux:
 
 # 
 
-# ```
+# ```bash
+
+# python3 -m venv venv
 
 # source venv/bin/activate
 
@@ -206,11 +176,15 @@
 
 # 
 
-# \### 3. Install dependencies
+# \---
 
 # 
 
-# ```
+# \# Step 3: Install Dependencies
+
+# 
+
+# ```bash
 
 # pip install -r requirements.txt
 
@@ -222,35 +196,23 @@
 
 # 
 
-# \## Install Ollama
+# \# Step 4: Install and Run Ollama
 
 # 
 
-# Download and install Ollama:
+# Download Ollama:
 
 # 
 
-# https://ollama.com
+# https://ollama.com/download
 
 # 
 
-# Pull the model:
+# Start Ollama:
 
 # 
 
-# ```
-
-# ollama pull llama3
-
-# ```
-
-# 
-
-# Start the Ollama server:
-
-# 
-
-# ```
+# ```bash
 
 # ollama serve
 
@@ -262,15 +224,47 @@
 
 # 
 
-# \## Running the Application
+# \# Step 5: Download the LLM Model
 
 # 
 
-# Start the Streamlit app:
+# Example using \*\*Llama3\*\*
 
 # 
+
+# ```bash
+
+# ollama pull llama3
 
 # ```
+
+# 
+
+# Verify installation:
+
+# 
+
+# ```bash
+
+# ollama list
+
+# ```
+
+# 
+
+# \---
+
+# 
+
+# \# Step 6: Run the Application
+
+# 
+
+# Start the Streamlit interface:
+
+# 
+
+# ```bash
 
 # streamlit run ui/app.py
 
@@ -278,7 +272,11 @@
 
 # 
 
-# Open in browser:
+# The app will open automatically in your browser.
+
+# 
+
+# If it does not open, visit:
 
 # 
 
@@ -294,7 +292,33 @@
 
 # 
 
-# \## Example Input
+# \# Step 7: Use the Application
+
+# 
+
+# 1\. Enter a \*\*research topic\*\*
+
+# 2\. Click \*\*Generate Research Analysis\*\*
+
+# 3\. The AI agents will generate:
+
+# 
+
+# &#x20;  \* Research keywords
+
+# &#x20;  \* Literature review
+
+# &#x20;  \* Research gaps
+
+# &#x20;  \* Grant proposal
+
+# 
+
+# \---
+
+# 
+
+# \# Example Input
 
 # 
 
@@ -310,27 +334,23 @@
 
 # 
 
-# \## Example Output
+# \# Example Output
 
 # 
 
-# \* Research Keywords
+# The system generates:
+
+# 
 
 # \* Literature Review
 
-# \* Research Gaps
+# \* Research Gap Analysis
 
-# \* Grant Proposal
+# \* Proposed Methodology
 
-# 
+# \* Expected Outcomes
 
-# &#x20; \* Abstract
-
-# &#x20; \* Methodology
-
-# &#x20; \* Expected Results
-
-# &#x20; \* Impact
+# \* Grant Proposal Draft
 
 # 
 
@@ -338,7 +358,7 @@
 
 # 
 
-# \## Project Structure
+# \# Project Structure
 
 # 
 
@@ -362,9 +382,7 @@
 
 # ├── rag
 
-# │   ├── ingest.py
-
-# │   └── retriever.py
+# │   ├── retriever.py
 
 # │
 
@@ -380,7 +398,7 @@
 
 # ├── requirements.txt
 
-# └── README.md
+# ├── README.md
 
 # ```
 
@@ -390,19 +408,15 @@
 
 # 
 
-# \## Future Improvements
+# \# Notes
 
 # 
 
-# \* Add citation generation
+# \* The system runs \*\*locally using Ollama\*\*, so no paid API is required.
 
-# \* Improve RAG with vector databases
+# \* Model performance depends on your machine specifications.
 
-# \* Add PDF export for proposals
-
-# \* Improve UI visualization
-
-# \* Integrate additional datasets
+# \* Larger models may take longer to generate responses.
 
 # 
 
@@ -410,11 +424,23 @@
 
 # 
 
-# \## License
+# \# Future Improvements
 
 # 
 
-# This project is developed for academic and educational purposes.
+# \* Real-time academic paper retrieval (ArXiv / Semantic Scholar)
+
+# \* Citation generation
+
+# \* PDF export for research reports
+
+# \* Automatic PowerPoint generation
+
+# \* Improved RAG dataset
+
+# 
+
+# \---
 
 
 
